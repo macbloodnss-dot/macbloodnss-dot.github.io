@@ -26,13 +26,25 @@
   }).observe(msg, { childList: true });
 
   btn.addEventListener("click", () => {
-    const c = document.createElement("canvas"), x = c.getContext("2d"), img = new Image();
+    const c = document.createElement("canvas"), x = c.getContext("2d");
     c.width = 1600; c.height = 1200;
-    img.onload = () => {
+    const load = src => new Promise((ok, fail) => {
+      const i = new Image();
+      i.onload = () => ok(i); i.onerror = fail; i.src = src;
+    });
+    Promise.all(["emblem.png", "college-crest.png", "nss-emblem.png", "college.jpg"].map(load)).then(([img, crest, nss, photo]) => {
       x.fillStyle = "#fff"; x.fillRect(0, 0, 1600, 1200);
+      // college photo, faded behind the text
+      x.globalAlpha = 0.13;
+      const k = Math.max(1484 / photo.width, 1084 / photo.height), w = 1484 / k, h = 1084 / k;
+      x.drawImage(photo, (photo.width - w) / 2, (photo.height - h) / 2, w, h, 58, 58, 1484, 1084);
+      x.globalAlpha = 1;
       x.strokeStyle = "#a60f24"; x.lineWidth = 18; x.strokeRect(30, 30, 1540, 1140);
       x.lineWidth = 3; x.strokeRect(58, 58, 1484, 1084);
       x.drawImage(img, 600, 75, 400, 400);
+      const cw = 270 * crest.width / crest.height;
+      x.drawImage(crest, 300 - cw / 2, 140, cw, 270);
+      x.drawImage(nss, 1170, 145, 260, 260);
       x.textAlign = "center";
       const line = (text, y, size, color = "#2a1115", style = "", at = 800, max = 1400) => {
         x.fillStyle = color; x.font = `${style} ${size}px Georgia, serif`; x.fillText(text, at, y, max);
@@ -49,7 +61,6 @@
       line("MAR ATHANASIUS COLLEGE (AUTONOMOUS), KOTHAMANGALAM", 1105, 32, "#0b1440", "bold");
       const a = document.createElement("a");
       a.href = c.toDataURL("image/png"); a.download = "MAC-Blood-Bank-certificate.png"; a.click();
-    };
-    img.src = "emblem.png";
+    }).catch(() => alert("Could not load the certificate images. Please try again."));
   });
 })();

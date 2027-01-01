@@ -5,10 +5,21 @@
   btn.type = "button"; btn.hidden = true;
   btn.textContent = "📜 Download certificate of registration";
   form.after(btn);
-  let donor;
+  let donor, code = "";
+  // The code is the donor's number in the sheet (certNo column)
+  const realFetch = window.fetch;
+  window.fetch = async (...args) => {
+    const res = await realFetch(...args);
+    try {
+      const out = await res.clone().json();
+      if (out.certNo) code = "NSSMAC24-" + String(out.certNo).padStart(4, "0");
+    } catch {}
+    return res;
+  };
   form.addEventListener("submit", () => {
     donor = { name: form.elements.namedItem("name").value.trim(), group: form.bloodGroup.value };
     btn.hidden = true;
+    code = "";
   }, true);
   new MutationObserver(() => {
     if (donor && /^(Done|പൂർത്തിയായി)/.test(msg.textContent)) btn.hidden = false;
@@ -33,12 +44,9 @@
       line("has registered as a voluntary blood donor with MAC Blood Bank,", 825, 32);
       line("organised by NSS Unit No. 24,", 872, 32);
       line("Mar Athanasius College (Autonomous), Kothamangalam.", 919, 32);
-      line("Date: " + new Date().toLocaleDateString("en-GB"), 975, 28);
-      [["Dr. Feba Kurian", "NSS Programme Officer", 310], ["Dr. Manju Kurian", "Principal", 800],
-       ["Dr. Majid N. V.", "NSS Programme Officer", 1290]].forEach(([n, role, at]) => {
-        line(n, 1075, 30, "#2a1115", "bold", at, 420);
-        line(role, 1112, 25, "#2a1115", "", at, 420);
-      });
+      line("Date: " + new Date().toLocaleDateString("en-GB") + (code ? "     Certificate code: " + code : ""), 975, 28);
+      line("NSS UNIT NO. 24", 1055, 38, "#a60f24", "bold");
+      line("MAR ATHANASIUS COLLEGE (AUTONOMOUS), KOTHAMANGALAM", 1105, 32, "#0b1440", "bold");
       const a = document.createElement("a");
       a.href = c.toDataURL("image/png"); a.download = "MAC-Blood-Bank-certificate.png"; a.click();
     };

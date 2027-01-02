@@ -63,3 +63,7 @@ document.querySelector("h1").style.fontSize = "clamp(1.8rem,8vw,3rem)";
 
 // New emblem, under a new file name so that no saved copy of the old one is used
 document.querySelector(".emblem").src = "emblem-new.png";
+
+// Message shown for a second registration
+TEXT.dupe = ["This email ID or mobile number is already registered. Use “Already a donor?” to manage it.",
+  "ഈ ഇമെയിൽ ഐഡി അല്ലെങ്കിൽ മൊബൈൽ നമ്പർ ഇതിനകം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്."];

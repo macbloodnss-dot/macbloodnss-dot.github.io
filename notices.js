@@ -67,3 +67,12 @@ document.querySelector(".emblem").src = "emblem-new.png";
 // Message shown for a second registration
 TEXT.dupe = ["This email ID or mobile number is already registered. Use “Already a donor?” to manage it.",
   "ഈ ഇമെയിൽ ഐഡി അല്ലെങ്കിൽ മൊബൈൽ നമ്പർ ഇതിനകം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്."];
+
+// Registration and blood requests need no OTP
+(() => {
+  ["form", "need"].forEach(id => {
+    const f = document.getElementById(id);
+    f.querySelector(".otp").remove();
+    f.elements.namedItem("otp").closest("label").remove();
+  });
+})();

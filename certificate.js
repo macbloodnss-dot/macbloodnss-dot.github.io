@@ -53,7 +53,7 @@
       line("This is to certify that", 625, 32);
       line(donor.name, 705, 60, "#0b1440", "bold");
       line(`(Blood group ${donor.group})`, 760, 32);
-      line("has registered as a voluntary blood donor with MAC Blood Bank,", 825, 32);
+      line("has registered as a voluntary blood donor with രക്തബന്ധം MAC Blood Bank,", 825, 32);
       line("organised by NSS Unit No. 24,", 872, 32);
       line("Mar Athanasius College (Autonomous), Kothamangalam.", 919, 32);
       line("Date: " + new Date().toLocaleDateString("en-GB") + (code ? "     Certificate code: " + code : ""), 975, 28);

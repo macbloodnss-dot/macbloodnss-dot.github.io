@@ -32,7 +32,7 @@
       const i = new Image();
       i.onload = () => ok(i); i.onerror = fail; i.src = src;
     });
-    Promise.all(["emblem.png", "college-crest.png", "nss-emblem.png", "college.jpg"].map(load)).then(([img, crest, nss, photo]) => {
+    Promise.all(["emblem-new.png", "college-crest.png", "nss-emblem.png", "college.jpg"].map(load)).then(([img, crest, nss, photo]) => {
       x.fillStyle = "#fff"; x.fillRect(0, 0, 1600, 1200);
       // college photo, faded behind the text
       x.globalAlpha = 0.13;

@@ -60,3 +60,6 @@ document.title = "രക്തബന്ധം MAC BLOOD BANK | NSS Unit No. 24";
 document.querySelector("h1").replaceChildren("രക്തബന്ധം", document.createElement("br"),
   Object.assign(document.createElement("span"), { textContent: "MAC BLOOD BANK", style: "font-size:.75em" }));
 document.querySelector("h1").style.fontSize = "clamp(1.8rem,8vw,3rem)";
+
+// New emblem, under a new file name so that no saved copy of the old one is used
+document.querySelector(".emblem").src = "emblem-new.png";

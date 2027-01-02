@@ -76,3 +76,20 @@ TEXT.dupe = ["This email ID or mobile number is already registered. Use “Alrea
     f.elements.namedItem("otp").closest("label").remove();
   });
 })();
+
+// Hospital name and place as separate boxes in the blood request form
+(() => {
+  const hospital = document.getElementById("need").elements.namedItem("hospital");
+  const label = hospital.closest("label");
+  const place = label.cloneNode(true);
+  const rename = (box, en, ml) => {
+    const text = box.querySelector("span");
+    text.textContent = en; text.dataset.ml = ml; delete text.dataset.en;
+  };
+  rename(label, "Hospital name", "ആശുപത്രിയുടെ പേര്");
+  rename(place, "Place", "സ്ഥലം");
+  place.querySelector("input").name = "place";
+  hospital.maxLength = 60;
+  place.querySelector("input").maxLength = 40;
+  label.after(place);
+})();

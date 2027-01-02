@@ -153,6 +153,7 @@ const install = document.getElementById("install");
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); prompt_ = e; install.hidden = false; });
 install.addEventListener("click", () => { prompt_.prompt(); install.hidden = true; });
 </script>
+<script src="notices.js"></script>
 <script src="certificate.js"></script>
 </body>
 </html>
